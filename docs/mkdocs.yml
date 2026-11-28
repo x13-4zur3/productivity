@@ -1,6 +1,6 @@
 site_name: Productivity Docs
 site_description: Install Productivity and learn to use its journal, tasks, calendar, focus timer, and accounts.
-site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'https://productivity.readthedocs.org/en/latest/']
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'https://productivity.readthedocs.io/en/latest/']
 repo_name: x13-4zur3/productivity
 repo_url: https://github.com/x13-4zur3/productivity
 edit_uri: edit/main/docs/pages/
@@ -8,7 +8,9 @@ docs_dir: pages
 strict: true
 
 theme:
+  highlightjs: false
   name: material
+  custom_dir: overrides
   language: en
   logo: assets/productivity.png
   favicon: assets/productivity.png
@@ -19,26 +21,16 @@ theme:
     - content.action.edit
     - content.code.copy
     - content.tabs.link
+    - navigation.instant
     - navigation.sections
     - navigation.footer
     - navigation.top
     - search.highlight
     - search.suggest
   palette:
-    - media: '(prefers-color-scheme: dark)'
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/brightness-7
-        name: Switch to light mode
-    - media: '(prefers-color-scheme: light)'
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/brightness-4
-        name: Switch to dark mode
+    scheme: slate
+    primary: custom
+    accent: custom
 
 plugins:
   - search
@@ -54,8 +46,8 @@ markdown_extensions:
   - toc:
       permalink: true
 
-extra_css:
-  - assets/docs.css
+extra_css: [stylesheets/extra.css]
+extra_javascript: [javascripts/extra.js]
 
 nav:
   - Start here:
