@@ -1,6 +1,6 @@
 # Install and update
 
-Choose your platform below. **Productivity 1.1.0** is available for Windows and Linux, with a separate Android test build. You can also open the web app or build a macOS installer. [What’s new in 1.1.0](changes.md#productivity-110)
+Choose your platform below. The published downloads are **1.1.0**. Try the latest Windows and Linux update, [build 1.1.0 from source](build.md) or see [what’s new](changes.md#productivity-110).
 
 === "Windows"
 
@@ -11,19 +11,19 @@ Choose your platform below. **Productivity 1.1.0** is available for Windows and 
     3. Open **Productivity** from Start. Create an account, sign in, or choose **Use local data**.
 
     !!! note "Windows publisher warning"
-        If Windows SmartScreen shows a publisher warning, check that your installer came from the official [GitHub release](https://github.com/x13-4zur3/productivity/releases/tag/v1.1.0).
+        The v1.0.0 Windows installer is unsigned. Windows SmartScreen may show a warning. Use the installer linked from the official [GitHub release](https://github.com/x13-4zur3/productivity/releases/tag/v1.1.0).
 
     To update, close Productivity and run the newer installer. To repair the current version, reopen Setup and choose **Update or repair Productivity**. To remove it, choose **Uninstall Productivity** in Setup or uninstall it from **Settings → Apps → Installed apps**. The local database stays in `%LOCALAPPDATA%\Productivity\productivity.sqlite3`.
 
 === "macOS"
 
-    You can build a disk image for macOS 11 or later on Apple silicon and Intel. Follow [Build the installers](build.md#build-the-installers) to create `Productivity-macOS.dmg`.
+    The disk image supports macOS 11 or later on Apple silicon and Intel. Follow [Build the installers](build.md#build-the-installers) to create `Productivity-macOS.dmg`.
 
     1. Quit Productivity if it is open.
     2. Open the disk image, drag **Productivity** to **Applications**, and eject the image.
     3. Open **Productivity** from Applications.
 
-    Standard local builds are unsigned. For public distribution, follow the [signing and notarization guide](https://github.com/x13-4zur3/productivity/blob/v1.1.0/SIGNING.md).
+    Standard local builds are unsigned. For public distribution, follow the [signing and notarization guide](https://github.com/x13-4zur3/productivity/blob/v1.0.0/SIGNING.md).
 
     To uninstall, close the app and move `Productivity.app` to Trash. Local data stays in `~/Library/Application Support/Productivity/productivity.sqlite3`.
 
@@ -53,35 +53,19 @@ Choose your platform below. **Productivity 1.1.0** is available for Windows and 
 
 === "Android"
 
-    ### Android 1.1.0 debug APK
-
-    Productivity for Android 1.1.0 (build 3) is a debug APK for testing. It supports Android 7.0 or later on ARM64 and x86-64 devices.
+    The v1.1.0 APK is a debug build for testing on Android 7.0 or later. It supports ARM64 and x86-64 devices.
 
     1. Download [Productivity-Android-1.1.0-debug.apk](https://github.com/x13-4zur3/productivity/releases/download/android-v1.1.0/Productivity-Android-1.1.0-debug.apk) on your device.
     2. Open the APK. If Android prompts you, allow **Install unknown apps** for the browser or file manager you used, then return to the installer.
     3. Tap **Install**, then open **Productivity**. Create an account, sign in, or choose **Use local data**.
 
-    #### Signing key notice
-
     To update, install a newer APK signed with the same key over the current app. Uninstalling Productivity removes the local workspace from the device.
 
 === "Web"
 
-    [Open Productivity](https://productivity.app-productivity.workers.dev) and sign in.
+    Open [Productivity in your browser](https://productivity-accounts.onrender.com) and sign in with your Productivity account. In a supported browser, use **Install** or **Add to Home Screen** to open it like an app.
 
-    [Install the web app on your device](#web)
-
-## Install the web app { #web }
-
-Open [Productivity in your browser](https://productivity.app-productivity.workers.dev) and sign in with your Productivity account. The Productivity loading screen appears while the hosted service connects.
-
-| Device | How to install |
-| --- | --- |
-| iPhone or iPad | Open the Cloudflare link in Safari. In the Share menu, choose **Add to Home Screen**, turn on **Open as Web App** if shown, and tap **Add**. |
-| Android | Open the link in Chrome. Open the browser menu and choose **Add to Home screen** or **Install** when offered. |
-| Desktop | In a supported browser, use the install button in the address bar or the browser menu. |
-
-If you installed the web app using the earlier Render address, add it again from Cloudflare and sign in. Use your existing account to open the same hosted workspace. [Web troubleshooting](troubleshooting.md#the-web-app-is-still-connecting)
+    On iPhone or iPad, open the site in Safari and choose **Share → Add to Home Screen**. Use the same account to open the workspace on desktop or Android.
 
 ## Next steps
 

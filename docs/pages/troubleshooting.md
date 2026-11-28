@@ -8,21 +8,9 @@
 
 When testing 1.1.0 from source, you can start with the system title bar. Close Productivity first and run `py -3 app.py --system-title-bar`.
 
-## The web app is still connecting
+## Sign-in takes a while
 
-Open the [Cloudflare web app](https://productivity.app-productivity.workers.dev) to see the Productivity loading screen. The free Render service can sleep after 15 minutes of inactivity. It usually takes about a minute to wake up. Select **Try again** if it appears. [Render free-tier behavior](https://render.com/docs/free)
-
-If you launch from an old Render home-screen icon, [install the web app again from Cloudflare](install.md#web). A direct Render link can show Render’s startup screen before it redirects.
-
-## The web app shows a JSON error before sign-in
-
-Open the service checks below. The health check should return JSON containing `"service": "productivity-accounts-v1"`. The account check should return JSON with `"username": null` in a signed-out window. [Health check](https://productivity.app-productivity.workers.dev/api/health) · [Account check](https://productivity.app-productivity.workers.dev/api/account)
-
-If you host your own copy and both routes return empty 404 responses, verify the deployment includes `wrangler.jsonc` and `cloudflare/web.js`. Redeploy from the repository root so the Worker forwards `/api/*` requests. [Cloudflare deployment steps](hosting.md#deploy-the-web-app-on-cloudflare)
-
-## Sign-in takes a while in the desktop or Android app
-
-The first connection after the service has been idle may take about a minute. If it keeps failing, check the account service address in **Settings → Account**. [Account setup](accounts.md#create-an-account-or-sign-in)
+A hosted service on Render's free tier can sleep while it is idle. The first sign-in or registration request after a break may take about a minute. If the problem persists, confirm the server address in **Settings → Account**. [Render free-tier behavior](https://render.com/docs/free)
 
 ## My journal or tasks look empty
 
@@ -30,7 +18,7 @@ Check whether you are signed in or using the local workspace. To see local entri
 
 ## NSIS cannot find the compiler or a file
 
-Install standard NSIS 3.11 or newer. Pass its full path with `--makensis` if Python cannot find it. If an older copy fails while looking for the AMD64 setup stub or WebView2 file, use the packaging scripts from [the v1.1.0 tag](https://github.com/x13-4zur3/productivity/tree/v1.1.0/packaging/windows).
+Install standard NSIS 3.11 or newer. Pass its full path with `--makensis` if Python cannot find it. The v1.0.0 script supports standard NSIS and uses Windows-compatible paths for the staged files. If an older copy fails while looking for the AMD64 setup stub or WebView2 file, use the script from the [v1.0.0 tag](https://github.com/x13-4zur3/productivity/tree/main/packaging/windows).
 
 ## Report an issue
 

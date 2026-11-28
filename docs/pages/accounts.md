@@ -1,6 +1,6 @@
 # Accounts and data
 
-Choose **Use local data** to work with the journal and tasks stored on your desktop or Android device. Sign in when you want to open the same account workspace on another device.
+Choose **Use local data** to work with the journal and tasks stored on your device. Sign in to an account when you want to open the same account workspace on another computer.
 
 ## Create an account or sign in
 
@@ -8,12 +8,12 @@ Choose **Use local data** to work with the journal and tasks stored on your desk
 2. Choose **Create an account** when the server allows registration, or enter the username and password for an existing account.
 3. On another computer, connect to the same server and sign in using the same account.
 
-The official builds include a service address. For a custom build, enter the HTTPS address your server administrator provides. The sign-in form uses a Productivity username and password.
+The official Windows installer includes a service address. For a custom build, enter the HTTPS address your server administrator provides. The sign-in form uses a Productivity username and password.
 
-The [web app](https://productivity.app-productivity.workers.dev) uses your hosted account workspace. If you previously used the Render web address, sign in once at the Cloudflare address with your existing username and password. For self-hosted accounts, use the 1.1.0 server or later to enable Calendar and Weekly planner. [Host the account service](hosting.md)
+You can open the same account workspace in the [web app](https://productivity-accounts.onrender.com) when you use the hosted Productivity service. For features such as Calendar and Weekly planner, the desktop app and account service both need the 1.1.0 code. [Host the account service](hosting.md)
 
 !!! note "Your local workspace and account workspace are separate"
-    A new account starts empty. On desktop or Android, choose **Use local data** to return to the journal and tasks stored on that device.
+    A new account starts empty. Choose **Use local data** to return to the journal and tasks stored on that computer.
 
 ## Back up your local workspace
 

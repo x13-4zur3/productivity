@@ -6,30 +6,21 @@ hide:
 
 <section class="docs-hero" aria-labelledby="intro-heading" markdown="block">
 
-<div class="docs-intro" markdown="block">
-
-<h1 id="intro-heading">Productivity<br><span>documentation</span></h1>
-
-Learn to install Productivity, keep a journal, plan tasks, and run focus sessions.
-
-<div class="docs-hero-actions">
-  <a class="docs-primary" href="install/">Install Productivity</a>
-  <a class="docs-secondary" href="https://productivity.app-productivity.workers.dev">Open web app</a>
-</div>
-
-[What’s new in 1.1.0](changes.md#productivity-110)
-
-</div>
+  <div class="docs-intro">
+    <h1 id="intro-heading">Productivity<br><span>documentation</span></h1>
+    <p>Learn to install Productivity, keep a journal, plan tasks, and run focus sessions.</p>
+    <a class="docs-primary" href="install/">Get started</a>
+    <p><a href="changes/#productivity-110">What’s new in 1.1.0</a></p>
+  </div>
 
 <aside class="docs-release" aria-labelledby="release-heading" markdown="block">
 
 <h2 id="release-heading">Downloads</h2>
-<p class="docs-version">Productivity 1.1.0</p>
+<p class="docs-version">Published release · v1.1.0</p>
 
 === "Windows"
 
-    Windows 10 or 11 · x64
-    {: .docs-platform }
+    <p class="docs-platform">Windows 10 or 11 · x64</p>
 
     [Download Windows installer (.exe)](https://github.com/x13-4zur3/productivity/releases/download/v1.1.0/Productivity-Setup-x64.exe)
 
@@ -41,20 +32,9 @@ Learn to install Productivity, keep a journal, plan tasks, and run focus session
 
 === "Android"
 
-    Test build · Android 7.0+ · ARM64 or x86-64
-    {: .docs-platform }
+    <p class="docs-platform">Android 7.0+ · ARM64 or x86-64</p>
 
     [Download Android test APK (.apk)](https://github.com/x13-4zur3/productivity/releases/download/android-v1.1.0/Productivity-Android-1.1.0-debug.apk)
-
-=== "Web"
-
-    [Open Productivity in your browser](https://productivity.app-productivity.workers.dev)
-
-    [Install on your home screen](install.md#web)
-
-=== "macOS"
-
-    [Build the macOS disk image](build.md#build-the-installers)
 
 </aside>
 
@@ -65,7 +45,7 @@ Learn to install Productivity, keep a journal, plan tasks, and run focus session
 <div class="docs-cards">
   <a href="install/" class="docs-card">
     <span class="docs-card-title">Install &amp; update</span>
-    <span class="docs-card-description">Install on Windows, Linux, Android, or the web, or build the macOS app.</span>
+    <span class="docs-card-description">Install on Windows, Linux, or Android, or build Productivity for macOS.</span>
   </a>
   <a href="use/" class="docs-card">
     <span class="docs-card-title">Journal, tasks &amp; focus</span>
@@ -80,4 +60,4 @@ Learn to install Productivity, keep a journal, plan tasks, and run focus session
 ## Build and maintain Productivity
 
 - [Build and run from source](build.md) for desktop or Android.
-- [Host the account service](hosting.md) with Render and Neon, and deploy the web app on Cloudflare.
+- [Host the account service](hosting.md) with Render and Neon or on your own server.
