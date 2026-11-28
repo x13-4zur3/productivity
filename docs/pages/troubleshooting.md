@@ -16,13 +16,9 @@ A hosted service on Render's free tier can sleep while it is idle. The first sig
 
 Check whether you are signed in or using the local workspace. To see local entries, choose **Settings → Account → Use local data**. If you installed on a new computer, sign in to the account you previously used or restore a backup of the local database. [Database locations and backup steps](accounts.md#back-up-your-local-workspace)
 
-## Calendar is missing after signing in
-
-Check the desktop app version and the account server version. Calendar, Weekly planner, and other 1.1.0 features need the matching account server. Ask the server administrator to deploy the 1.1.0 code. [Account hosting guide](hosting.md)
-
 ## NSIS cannot find the compiler or a file
 
-Install standard NSIS 3.11 or newer. Pass its full path with `--makensis` if Python cannot find it. The v1.0.0 script supports standard NSIS and uses Windows-compatible paths for the staged files. If an older copy fails while looking for the AMD64 setup stub or WebView2 file, use the script from the [v1.0.0 tag](https://github.com/x13-4zur3/productivity/tree/v1.0.0/packaging/windows).
+Install standard NSIS 3.11 or newer. Pass its full path with `--makensis` if Python cannot find it. The v1.0.0 script supports standard NSIS and uses Windows-compatible paths for the staged files. If an older copy fails while looking for the AMD64 setup stub or WebView2 file, use the script from the [v1.0.0 tag](https://github.com/x13-4zur3/productivity/tree/main/packaging/windows).
 
 ## Report an issue
 
