@@ -16,25 +16,25 @@ hide:
 <aside class="docs-release" aria-labelledby="release-heading" markdown="block">
 
 <h2 id="release-heading">Downloads</h2>
-<p class="docs-version">Published release · v1.0.0</p>
+<p class="docs-version">Published release · v1.1.0</p>
 
 === "Windows"
 
     <p class="docs-platform">Windows 10 or 11 · x64</p>
 
-    [Download Windows installer (.exe)](https://github.com/x13-4zur3/productivity/releases/download/v1.0.0/Productivity-Setup-x64.exe)
+    [Download Windows installer (.exe)](https://github.com/x13-4zur3/productivity/releases/download/v1.1.0/Productivity-Setup-x64.exe)
 
 === "Linux"
 
-    [Download Debian / Ubuntu package (.deb)](https://github.com/x13-4zur3/productivity/releases/download/v1.0.0/productivity_1.0.0_all.deb)
+    [Download Debian / Ubuntu package (.deb)](https://github.com/x13-4zur3/productivity/releases/download/v1.1.0/productivity_1.1.0_all.deb)
 
-    [Download portable archive (.tar.gz)](https://github.com/x13-4zur3/productivity/releases/download/v1.0.0/Productivity-Linux.tar.gz)
+    [Download portable archive (.tar.gz)](https://github.com/x13-4zur3/productivity/releases/download/v1.1.0/Productivity-Linux.tar.gz)
 
 === "Android"
 
     <p class="docs-platform">Android 7.0+ · ARM64 or x86-64</p>
 
-    [Download Android test APK (.apk)](https://github.com/x13-4zur3/productivity/releases/download/android-v1.0.0/Productivity-Android-1.0.0-debug.apk)
+    [Download Android test APK (.apk)](https://github.com/x13-4zur3/productivity/releases/download/android-v1.1.0/Productivity-Android-1.1.0-debug.apk)
 
 </aside>
 
