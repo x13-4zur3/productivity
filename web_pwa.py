@@ -85,12 +85,17 @@ class WebAccountHandler(AccountHandler):
         return True
 
     def do_GET(self):
-        path = urlsplit(self.path).path
-        if path in PAGES:
-            html = (ROOT / 'static' / 'index.html').read_text(encoding='utf-8')
-            html = html.replace('</head>', WEB_HEAD + '</head>', 1)
-            self.send_bytes(200, html.encode('utf-8'), 'text/html')
-        elif path == '/api/account':
+        url = urlsplit(self.path)
+        if url.path in PAGES:
+            destination = 'https://productivity.app-productivity.workers.dev' + url.path
+            if url.query:
+                destination += '?' + url.query
+            self.send_response(302)
+            self.send_header('Location', destination)
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+        elif url.path == '/api/account':
             self.send_json(200, self.browser_status())
         else:
             super().do_GET()
