@@ -1,6 +1,6 @@
 # Build from source
 
-Use the 1.1.0 source archive or the `v-1.1.0` branch to try the latest Windows and Linux update. To rebuild the published desktop release, use the [`v1.1.0` tag](https://github.com/x13-4zur3/productivity/tree/v1.0.0). Run the desktop commands from the project root.
+Use the 1.1.0 source archive or the `v-1.1.0` branch to try the latest Windows and Linux update. To rebuild the published desktop release, use the [`v1.1.0` tag](https://github.com/x13-4zur3/productivity/tree/v1.1.0). Run the desktop commands from the project root.
 
 ## Run the desktop app from source
 
