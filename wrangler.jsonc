@@ -1,5 +1,5 @@
 {
-  "name": "productivity-web",
+  "name": "productivity",
   "main": "cloudflare/web.js",
   "compatibility_date": "2026-11-27",
   "workers_dev": true,
