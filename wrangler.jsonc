@@ -1,0 +1,11 @@
+{
+  "name": "productivity",
+  "main": "cloudflare/web.js",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./static",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/journal", "/todos", "/calendar", "/api/*"]
+  }
+}
