@@ -1,6 +1,6 @@
 # Build from source
 
-Use the 1.1.0 source archive or the `v-1.1.0` branch to try the upcoming Windows and Linux update. To rebuild the published desktop release, use the [`v1.0.0` tag](https://github.com/x13-4zur3/productivity/tree/v1.0.0). Run the desktop commands from the project root.
+Use the 1.1.0 source archive or the `v-1.1.0` branch to try the latest Windows and Linux update. To rebuild the published desktop release, use the [`v1.1.0` tag](https://github.com/x13-4zur3/productivity/tree/v1.0.0). Run the desktop commands from the project root.
 
 ## Run the desktop app from source
 
@@ -66,7 +66,7 @@ For a hosted-account build, set the public HTTPS address in `account-service.jso
 
 To build the current `main` branch, open [Build Productivity Android APK](https://github.com/x13-4zur3/productivity/actions/workflows/build-android.yml) in GitHub Actions and select **Run workflow**. Download the debug APK from **Artifacts** when the run succeeds.
 
-Use the current source archive for an Android 1.1.0 test build. To rebuild the published APK, check out the [`android-v1.0.0` tag](https://github.com/x13-4zur3/productivity/tree/android-v1.0.0). Set up Java 21, Python 3.13, Android SDK Platform 36, and Build Tools 35.0.0. Run the Gradle wrapper from the `android/` directory.
+Use the current source archive for an Android 1.1.0 test build. To rebuild the published APK, check out the [`android-v1.1.0` tag](https://github.com/x13-4zur3/productivity/tree/android-v1.1.0). Set up Java 21, Python 3.13, Android SDK Platform 36, and Build Tools 35.0.0. Run the Gradle wrapper from the `android/` directory.
 
 === "Windows"
 
