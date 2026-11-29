@@ -1,0 +1,10 @@
+{% if page and page.ancestors and "path" not in (page.meta.hide or []) %}
+<nav class="md-path" aria-label="Breadcrumb">
+  <ol class="md-path__list">
+    <li class="md-path__item"><a class="md-path__link" href="{{ base_url }}/">Docs</a></li>
+    {% for section in page.ancestors | reverse %}
+      <li class="md-path__item"><span>{{ section.title }}</span></li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

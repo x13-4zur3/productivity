@@ -2,25 +2,37 @@
 title: Overview
 hide:
   - toc
+  - path
 ---
 
 <section class="docs-hero" aria-labelledby="intro-heading" markdown="block">
 
-  <div class="docs-intro">
-    <h1 id="intro-heading">Productivity<br><span>documentation</span></h1>
-    <p>Learn to install Productivity, keep a journal, plan tasks, and run focus sessions.</p>
-    <a class="docs-primary" href="install/">Get started</a>
-    <p><a href="changes/#productivity-110">What’s new in 1.1.0</a></p>
-  </div>
+<div class="docs-intro" markdown="block">
+
+<h1 id="intro-heading">Productivity Docs</h1>
+
+Set up your workspace, plan your week, and keep tasks, journal entries, and focus sessions in one place.
+
+<div class="docs-hero-actions">
+  <a class="docs-primary" href="install/">Install Productivity</a>
+  <a class="docs-secondary" href="https://productivity.app-productivity.workers.dev">Open web app</a>
+</div>
+
+</div>
 
 <aside class="docs-release" aria-labelledby="release-heading" markdown="block">
 
+<div class="docs-release-header" markdown="block">
+
 <h2 id="release-heading">Downloads</h2>
-<p class="docs-version">Published release · v1.1.0</p>
+[v1.1.0](changes.md#productivity-110)
+
+</div>
 
 === "Windows"
 
-    <p class="docs-platform">Windows 10 or 11 · x64</p>
+    Windows 10 or 11 · x64
+    {: .docs-platform }
 
     [Download Windows installer (.exe)](https://github.com/x13-4zur3/productivity/releases/download/v1.1.0/Productivity-Setup-x64.exe)
 
@@ -32,24 +44,31 @@ hide:
 
 === "Android"
 
-    <p class="docs-platform">Android 7.0+ · ARM64 or x86-64</p>
+    Test build · Android 7.0+ · ARM64 or x86-64
+    {: .docs-platform }
 
     [Download Android test APK (.apk)](https://github.com/x13-4zur3/productivity/releases/download/android-v1.1.0/Productivity-Android-1.1.0-debug.apk)
+
+=== "Web"
+
+    [Open Productivity in your browser](https://productivity.app-productivity.workers.dev)
+
+    [Install on your home screen](install.md#web)
+
+=== "macOS"
+
+    [Build the macOS disk image](build.md#build-the-installers)
 
 </aside>
 
 </section>
 
-## Browse the guides
+## Get started
 
 <div class="docs-cards">
   <a href="install/" class="docs-card">
     <span class="docs-card-title">Install &amp; update</span>
-    <span class="docs-card-description">Install on Windows, Linux, or Android, or build Productivity for macOS.</span>
-  </a>
-  <a href="use/" class="docs-card">
-    <span class="docs-card-title">Journal, tasks &amp; focus</span>
-    <span class="docs-card-description">Write your first entry, schedule a task, and start a focus session.</span>
+    <span class="docs-card-description">Install on Windows, Linux, Android, or the web, or build the macOS app.</span>
   </a>
   <a href="accounts/" class="docs-card">
     <span class="docs-card-title">Accounts &amp; data</span>
@@ -57,7 +76,28 @@ hide:
   </a>
 </div>
 
+## Use your workspace
+
+<div class="docs-cards">
+  <a href="calendar/" class="docs-card">
+    <span class="docs-card-title">Calendar &amp; weekly planner</span>
+    <span class="docs-card-description">See deadlines, schedules, and journal entries on the same calendar.</span>
+  </a>
+  <a href="use/" class="docs-card">
+    <span class="docs-card-title">Journal, tasks &amp; focus</span>
+    <span class="docs-card-description">Write your first entry, schedule a task, and start a focus session.</span>
+  </a>
+</div>
+
 ## Build and maintain Productivity
 
-- [Build and run from source](build.md) for desktop or Android.
-- [Host the account service](hosting.md) with Render and Neon or on your own server.
+<div class="docs-cards">
+  <a href="build/" class="docs-card">
+    <span class="docs-card-title">Build from source</span>
+    <span class="docs-card-description">Build Productivity for desktop or Android.</span>
+  </a>
+  <a href="hosting/" class="docs-card">
+    <span class="docs-card-title">Host the account service</span>
+    <span class="docs-card-description">Connect Render and Neon, then deploy the web app on Cloudflare.</span>
+  </a>
+</div>
