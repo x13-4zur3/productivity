@@ -14,7 +14,10 @@ Productivity uses Cloudflare for the installable web interface, Render for the P
 {"server": "https://your-productivity-service.onrender.com"}
 ```
 
-Keep the database connection string in Render’s environment settings. For the 1.1.0 planning features to work with accounts, use the matching server version or later. The service applies the PostgreSQL schema updates on startup.
+!!! warning "Database credentials"
+    Keep the database connection string in Render’s secret environment settings.
+
+For the 1.1.0 planning features to work with accounts, use the matching server version or later. The service applies the PostgreSQL schema updates on startup. See the [Account API reference](api.md) for example health and session requests.
 
 ## Deploy the web app on Cloudflare
 

@@ -9,16 +9,20 @@ hide:
 
 <div class="docs-intro" markdown="block">
 
-<h1 id="intro-heading">Productivity Docs</h1>
+<h1 id="intro-heading">Make room <span>to focus.</span></h1>
 
-Set up your workspace, plan your week, and keep tasks, journal entries, and focus sessions in one place.
+Set up Productivity to plan your week, capture ideas, and give focused work its own time.
 
 <div class="docs-hero-actions">
-  <a class="docs-primary" href="install/">Install Productivity</a>
+  <a class="docs-primary" href="quickstart/">Start the quickstart</a>
   <a class="docs-secondary" href="https://productivity.app-productivity.workers.dev">Open web app</a>
 </div>
 
 </div>
+
+<canvas class="docs-chronometer" aria-hidden="true"></canvas>
+
+</section>
 
 <aside class="docs-release" aria-labelledby="release-heading" markdown="block">
 
@@ -61,8 +65,6 @@ Set up your workspace, plan your week, and keep tasks, journal entries, and focu
 
 </aside>
 
-</section>
-
 ## Get started
 
 <div class="docs-cards">
@@ -96,8 +98,8 @@ Set up your workspace, plan your week, and keep tasks, journal entries, and focu
     <span class="docs-card-title">Build from source</span>
     <span class="docs-card-description">Build Productivity for desktop or Android.</span>
   </a>
-  <a href="hosting/" class="docs-card">
-    <span class="docs-card-title">Host the account service</span>
-    <span class="docs-card-description">Connect Render and Neon, then deploy the web app on Cloudflare.</span>
+  <a href="api/" class="docs-card">
+    <span class="docs-card-title">Account API reference</span>
+    <span class="docs-card-description">Check service health and inspect browser session status.</span>
   </a>
 </div>

@@ -85,4 +85,4 @@ If you installed the web app using the earlier Render address, add it again from
 
 ## Next steps
 
-[Use the journal, tasks, and focus timer](use.md) or [set up an account](accounts.md). If the app fails to open, see [Troubleshooting](troubleshooting.md).
+[Follow the quickstart](quickstart.md), [use the journal, tasks, and focus timer](use.md), or [set up an account](accounts.md). If the app fails to open, see [Troubleshooting](troubleshooting.md).

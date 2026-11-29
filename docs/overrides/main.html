@@ -2,5 +2,6 @@
 
 {% block extrahead %}
   {{ super() }}
+  <link rel="preload" href="{{ 'fonts/inter.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <script src="{{ 'javascripts/theme-init.js' | url }}"></script>
 {% endblock %}

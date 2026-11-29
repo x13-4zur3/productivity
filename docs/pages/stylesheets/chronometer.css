@@ -1,0 +1,15 @@
+.docs-chronometer {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 33vw, 23rem);
+  max-width: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
+@media (max-width: 51.99rem) {
+  .docs-chronometer {
+    justify-self: center;
+    width: min(100%, 30rem);
+    height: clamp(15rem, 63vw, 20rem);
+  }
+}

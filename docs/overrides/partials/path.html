@@ -5,6 +5,7 @@
     {% for section in page.ancestors | reverse %}
       <li class="md-path__item"><span>{{ section.title }}</span></li>
     {% endfor %}
+    <li class="md-path__item" aria-current="page"><span>{{ page.title }}</span></li>
   </ol>
 </nav>
 {% endif %}

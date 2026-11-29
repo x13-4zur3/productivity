@@ -27,6 +27,7 @@ theme:
     - navigation.tabs
     - navigation.footer
     - navigation.top
+    - toc.follow
     - search.highlight
   palette:
     scheme: slate
@@ -45,14 +46,17 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
   - toc:
+      title: On this page
       permalink: true
+  - pymdownx.details
 
-extra_css: [stylesheets/extra.css]
-extra_javascript: [javascripts/extra.js]
+extra_css: [stylesheets/extra.css, stylesheets/chronometer.css]
+extra_javascript: [javascripts/extra.js, javascripts/quickstart.js]
 
 nav:
   - Start here:
       - Overview: index.md
+      - Quickstart: quickstart.md
       - Install & update: install.md
       - What's new: changes.md
   - User guide:
@@ -63,3 +67,4 @@ nav:
   - Developers:
       - Build from source: build.md
       - Host the account service: hosting.md
+      - Account API reference: api.md

@@ -3,16 +3,15 @@
   const siteRoot = new URL("../", document.currentScript.src);
   const repository = "https://github.com/x13-4zur3/productivity";
   const appearance = window.productivityDocsAppearance;
+  const chronometerSource = new URL("chronometer.mjs", document.currentScript.src);
   const modeLabel = mode => mode[0].toUpperCase() + mode.slice(1);
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const featureSelector = ".docs-card, .admonition, details, .docs-release, .release-highlight, table";
   let content;
-  let observer;
   let indexPromise;
   let indexedEntries = [];
   let activeOption = 0;
-  let progressFrame = 0;
   let toastTimer;
+  let chronometer;
+  let unmountChronometer;
 
   const create = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -30,7 +29,6 @@
   const input = create("input");
   const results = create("div", "docs-command-results");
   const toast = create("div", "docs-toast");
-  const progress = create("div", "docs-scroll-progress");
   dialog.setAttribute("aria-label", "Command palette");
   input.type = "search";
   input.placeholder = "Search docs or run a command";
@@ -45,7 +43,6 @@
   results.setAttribute("aria-label", "Commands and search results");
   toast.setAttribute("role", "status");
   toast.hidden = true;
-  progress.setAttribute("aria-hidden", "true");
 
   const dialogHead = create("div", "docs-command-head");
   const closeButton = create("button", "", "Esc");
@@ -76,6 +73,27 @@
     return url;
   }
 
+  async function copyText(value) {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+    const previousFocus = document.activeElement;
+    const field = create("textarea");
+    field.value = value;
+    field.readOnly = true;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    try {
+      field.select();
+      if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
   async function copySection() {
     const target = pagePermalink();
     const visible = headings().filter(heading => heading.getClientRects().length);
@@ -85,19 +103,7 @@
     if (heading) target.hash = heading.id;
 
     try {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(target.href);
-      } else {
-        const field = create("textarea");
-        field.value = target.href;
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.append(field);
-        field.select();
-        const copied = document.execCommand("copy");
-        field.remove();
-        if (!copied) throw new Error("Clipboard unavailable");
-      }
+      await copyText(target.href);
       showToast("Section link copied");
     } catch {
       showToast("Couldn’t copy the section link");
@@ -239,7 +245,6 @@
         option.type = "button";
       }
       option.append(create("span", "", entry.title), create("small", "", entry.subtitle), create("span", "docs-command-type", entry.kind));
-      option.addEventListener("pointerenter", () => select(index));
       option.addEventListener("click", () => {
         dialog.close();
         entry.action?.();
@@ -311,59 +316,16 @@
     header.classList.add("docs-custom-search");
   }
 
-  function updateProgress() {
-    progressFrame = 0;
-    const range = root.scrollHeight - window.innerHeight;
-    const part = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
-    progress.style.transform = "scaleX(" + part + ")";
-  }
-
-  function scheduleProgress() {
-    if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
-  }
-
-  function revealFrame(element, animation) {
-    if (!element.parentElement.classList.contains("docs-reveal-frame")) {
-      const frame = create("div", "docs-reveal-frame");
-      element.before(frame);
-      frame.append(element);
-    }
-    element.classList.add("docs-reveal-motion", animation);
-    const frame = element.parentElement;
-    const bounds = frame.getBoundingClientRect();
-    element.classList.toggle("is-visible", bounds.bottom > 0 && bounds.top < innerHeight);
-    observer.observe(frame);
-  }
-
-  function installReveals() {
-    observer?.disconnect();
-    if (!content || reducedMotion.matches || !("IntersectionObserver" in window)) return;
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.firstElementChild?.classList.toggle("is-visible", entry.isIntersecting);
-      }
-    }, { threshold: 0 });
-
-    let hinge = 0;
-    for (const element of content.querySelectorAll(featureSelector)) {
-      if (element.parentElement.closest(featureSelector)) continue;
-      let target = element;
-      if (element.matches("table")) {
-        target = element.closest(".md-typeset__scrollwrap, .wy-table-responsive, .docs-table-scroll");
-        if (!target) {
-          target = create("div", "docs-table-scroll");
-          element.before(target);
-          target.append(element);
-        }
-      }
-      revealFrame(target, hinge++ % 2 ? "hinge-right" : "hinge-left");
-    }
-
-    for (const element of content.querySelectorAll("p, .highlight, pre")) {
-      if (element.closest(".docs-hero") ||
-          element.parentElement.closest(featureSelector + ", .highlight, .docs-reveal-motion")) continue;
-      revealFrame(element, "reveal-slide");
-    }
+  function labelNavigation(header) {
+    const menu = header?.querySelector(".md-header__button[for='__drawer']");
+    const navigation = document.querySelector(".md-sidebar--primary");
+    if (!menu || !navigation) return;
+    navigation.id = "docs-primary-navigation";
+    menu.setAttribute("role", "button");
+    menu.setAttribute("aria-label", "Navigation menu");
+    menu.setAttribute("aria-controls", navigation.id);
+    menu.setAttribute("aria-expanded", String(document.querySelector("#__drawer")?.checked ?? false));
+    menu.tabIndex = 0;
   }
 
   function revealAnchorTab() {
@@ -388,20 +350,63 @@
     const header = document.querySelector(".md-header__inner") ||
       document.querySelector(".navbar > .container, .wy-nav-top, header, [role='banner']");
     injectControls(header);
+    labelNavigation(header);
     if (header?.matches(".wy-nav-top")) injectControls(document.querySelector(".wy-side-nav-search"));
     revealAnchorTab();
-    installReveals();
-    scheduleProgress();
+    const art = content?.querySelector(".docs-chronometer");
+    if (art !== chronometer) {
+      unmountChronometer?.();
+      unmountChronometer = undefined;
+      chronometer = art;
+      if (art) {
+        void import(chronometerSource).then(({ mount }) => {
+          if (chronometer === art && art.isConnected) unmountChronometer = mount(art);
+        }).catch(() => {
+          // Older browsers can omit the decorative canvas.
+        });
+      }
+    }
   }
 
   function start() {
-    document.body.append(progress, dialog, toast);
+    document.body.append(dialog, toast);
+    document.addEventListener("change", event => {
+      if (event.target.id === "__drawer") {
+        const menu = document.querySelector(".md-header__button[for='__drawer']");
+        menu?.setAttribute("aria-expanded", String(event.target.checked));
+        if (menu && event.target.checked && document.activeElement === menu && menu.matches(":focus-visible")) {
+          requestAnimationFrame(() => {
+            if (!event.target.checked) return;
+            const navigation = document.querySelector("#docs-primary-navigation");
+            const links = [...(navigation?.querySelectorAll(".md-nav__list a[href]") || [])]
+              .filter(link => link.getClientRects().length && getComputedStyle(link).visibility === "visible");
+            const first = links.find(link => link.classList.contains("md-nav__link--active")) || links[0];
+            first?.focus({ preventScroll: true });
+          });
+        }
+      }
+    });
     document.addEventListener("keydown", event => {
       if (dialog.open && event.key === "Escape") {
         event.preventDefault();
         event.stopImmediatePropagation();
         dialog.close();
         return;
+      }
+      const menu = event.target.closest?.(".md-header__button[for='__drawer']");
+      if (menu && event.key === " ") {
+        event.preventDefault();
+        menu.control?.click();
+        return;
+      }
+      if (event.key === "Escape") {
+        const drawer = document.querySelector("#__drawer");
+        if (drawer?.checked) {
+          event.preventDefault();
+          drawer.click();
+          document.querySelector(".md-header__button[for='__drawer']")?.focus();
+          return;
+        }
       }
       const shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey;
       const editable = event.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
@@ -413,10 +418,7 @@
         openPalette();
       }
     }, true);
-    addEventListener("scroll", scheduleProgress, { passive: true });
-    addEventListener("resize", scheduleProgress);
     addEventListener("hashchange", revealAnchorTab);
-    reducedMotion.addEventListener("change", installReveals);
 
     if (typeof document$ !== "undefined" && typeof document$.subscribe === "function") {
       document$.subscribe(mountPage);

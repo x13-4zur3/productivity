@@ -30,4 +30,6 @@ Read the Docs detects the root `.readthedocs.yaml` by default. Keep the `docs/` 
 
 The docs open in Dark mode. Use the appearance menu in the header for Light mode or System mode, which follows your device settings. Your choice is saved in the browser. Press **Ctrl+K**, **Command+K**, or **/** to search pages, change appearance, and copy section links.
 
+The homepage’s glass-ring illustration responds to pointer movement across the hero. It stays still when reduced motion is enabled. The quickstart checklist and appearance preference are saved in the browser.
+
 The early theme script is loaded through `docs/overrides/main.html`. Shared styles and interaction code are configured in `docs/mkdocs.yml`. The bundled Inter and JetBrains Mono fonts and their licenses are in `docs/pages/fonts/`.
